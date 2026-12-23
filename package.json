@@ -1,0 +1,27 @@
+{
+  "name": "dynastio-mods-free",
+  "version": "1.0.0",
+  "description": "Installable catalog and CLI manager for free Dynast.io server Rhai mods.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "modctl": "./bin/modctl.mjs"
+  },
+  "exports": {
+    ".": "./src/manager.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/mods-free.test.mjs",
+    "lint": "node --check bin/modctl.mjs && node --check src/manager.mjs && node --check tests/mods-free.test.mjs && node bin/modctl.mjs verify"
+  },
+  "keywords": [
+    "dynastio",
+    "rhai",
+    "mods",
+    "catalog",
+    "cli"
+  ],
+  "license": "MIT"
+}

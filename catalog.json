@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "edition": "free",
+  "mods": [
+    {
+      "id": "welcome-banner",
+      "name": "Welcome Banner",
+      "version": "1.0.0",
+      "category": "community",
+      "description": "Displays a customizable welcome message banner when a player joins the server.",
+      "file": "mods/welcome-banner.rhai",
+      "sha256": "c9d2fc6a2a2d19de05a60916ecc87aeefd0a021121f731bab5975d417c0bb31b",
+      "min_server_version": "1.4.0",
+      "dependencies": []
+    },
+    {
+      "id": "auto-tips",
+      "name": "Auto Tips",
+      "version": "1.0.0",
+      "category": "gameplay",
+      "description": "Broadcasts periodic helpful survival and gameplay tips to all connected players.",
+      "file": "mods/auto-tips.rhai",
+      "sha256": "93b47e4d9242002c6055f6bee811d34ecc41907cbe8d715556e7098044a46499",
+      "min_server_version": "1.4.0",
+      "dependencies": []
+    },
+    {
+      "id": "anti-spam",
+      "name": "Anti-Spam",
+      "version": "1.0.0",
+      "category": "moderation",
+      "description": "Basic chat rate-limiter that temporarily mutes players who flood chat.",
+      "file": "mods/anti-spam.rhai",
+      "sha256": "e2e410660c8eadd85bcff163b09c2338a259acd57be0001f77874dee80f2e28a",
+      "min_server_version": "1.4.1",
+      "dependencies": []
+    },
+    {
+      "id": "day-night-info",
+      "name": "Day/Night Info",
+      "version": "1.0.0",
+      "category": "world",
+      "description": "Announces dawn, day, dusk, and night transitions in server chat.",
+      "file": "mods/day-night-info.rhai",
+      "sha256": "6a193480f1ef6114e6c4bc89c5898496cf76db9aed6bd0dcfbd374ce615435d5",
+      "min_server_version": "1.4.0",
+      "dependencies": []
+    }
+  ]
+}
