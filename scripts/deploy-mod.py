@@ -21,6 +21,11 @@ KNOWN_MODS = [
     "auto-tips",
     "anti-spam",
     "day-night-info",
+    "pvp-killfeed",
+    "clan-wars",
+    "vip-kits",
+    "anti-exploit",
+    "event-drop",
 ]
 
 
