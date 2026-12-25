@@ -119,7 +119,8 @@ def main():
                     comp = urllib.parse.quote("simuss:welcome:WelcomedPlayer")
                     ent = get_json(api_url, password, f"/mods/entities?components={comp}&limit=200")
                     for item in ent.get("entities", []):
-                        key = f"{item.get('index')}/{item.get('generation')}"
+                        eobj = item.get("entity") or item
+                        key = f"{eobj.get('index')}/{eobj.get('generation')}"
                         detail = get_json(api_url, password, f"/mods/entity/{key}")
                         fields = detail.get("components", {}).get("simuss:welcome:WelcomedPlayer", {})
                         uid = str(fields.get("uid") or "")
@@ -142,7 +143,7 @@ def main():
             if "simuss:antispam" in enabled:
                 try:
                     ev_resp = get_json(api_url, password, f"/mods/events?kind=chat&after={chat_cursor}&limit=100")
-                    events = ev_resp.get("events", [])
+                    events = ev_resp.get("entries") or ev_resp.get("events") or []
                     if not chat_initialized:
                         if events:
                             chat_cursor = max(int(e.get("sequence", 0)) for e in events)
@@ -154,7 +155,8 @@ def main():
                             seq = int(ev.get("sequence", 0))
                             if seq > chat_cursor:
                                 chat_cursor = seq
-                            sp = ev.get("speaker") or {}
+                            payload = ev.get("payload") if isinstance(ev.get("payload"), dict) else ev
+                            sp = payload.get("speaker") or {}
                             key = f"{sp.get('index')}/{sp.get('generation')}"
                             hist = [t for t in spam_log.get(key, []) if now - t <= win]
                             hist.append(now)

@@ -165,7 +165,8 @@ def main():
                 try:
                     ent = api.get_json(f"/mods/entities?components={urllib.parse.quote(COMPONENT)}&limit=200")
                     for item in ent.get("entities", []):
-                        key = f"{item.get('index')}/{item.get('generation')}"
+                        eobj = item.get("entity") or item
+                        key = f"{eobj.get('index')}/{eobj.get('generation')}"
                         detail = api.get_json(f"/mods/entity/{key}")
                         fields = detail.get("components", {}).get(COMPONENT, {})
                         if fields.get("nickname") or fields.get("uid"):
@@ -174,7 +175,7 @@ def main():
                     pass
 
             events_resp = api.get_json(f"/mods/events?kind=chat&after={cursor}&limit=100")
-            events = events_resp.get("events", [])
+            events = events_resp.get("entries") or events_resp.get("events") or []
             if not initialized:
                 if events:
                     cursor = max(int(e.get("sequence", 0)) for e in events)
@@ -184,13 +185,14 @@ def main():
                     seq = int(ev.get("sequence", 0))
                     if seq > cursor:
                         cursor = seq
-                    raw_text = str(ev.get("text") or "").strip()
+                    payload = ev.get("payload") if isinstance(ev.get("payload"), dict) else ev
+                    raw_text = str(payload.get("text") or "").strip()
                     if not raw_text:
                         continue
                     if prefix_only:
                         if not (raw_text.startswith(".") or raw_text.startswith("!")):
                             continue
-                        if raw_text.lower() in ("!kit", "!help", "!tips"):
+                        if raw_text.lower() in ("!kit", "!buildkit", "!pvpkit", "!vipkit", "!help", "!tips"):
                             continue
                         msg_text = raw_text[1:].strip()
                     else:
@@ -198,9 +200,21 @@ def main():
                     if not msg_text:
                         continue
 
-                    speaker = ev.get("speaker") or {}
+                    speaker = payload.get("speaker") or {}
                     skey = f"{speaker.get('index')}/{speaker.get('generation')}"
-                    info = players.get(skey, {})
+                    info = players.get(skey)
+                    if not info and speaker.get("index") is not None:
+                        try:
+                            detail = api.get_json(f"/mods/entity/{skey}")
+                            comps = detail.get("components", {})
+                            info = comps.get(COMPONENT) or {}
+                            if not info.get("nickname"):
+                                auth = comps.get("Authentication") or {}
+                                info = {"nickname": auth.get("gameplay_nickname") or "Player", "uid": auth.get("user") or skey}
+                            players[skey] = info
+                        except Exception:
+                            info = {}
+                    info = info or {}
                     uid = str(info.get("uid") or skey)
                     nick = str(info.get("nickname") or "Player")
 
