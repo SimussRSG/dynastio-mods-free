@@ -232,6 +232,7 @@ def main():
                         continue
 
                     api.send_sysmsg(f"[Global] {nick}: {msg_text}")
+                    print(f"[global-chat] Game->All: {nick}: {msg_text}", flush=True)
                     if webhook_url:
                         try:
                             post_discord_webhook(webhook_url, nick, msg_text)
@@ -262,6 +263,7 @@ def main():
                                 continue
                             author = author_obj.get("global_name") or author_obj.get("username") or "Discord"
                             api.send_sysmsg(f"[Discord] {author}: {content}")
+                            print(f"[global-chat] Discord->Game: {author}: {content}", flush=True)
                 except Exception as exc:
                     print(f"[global-chat] Discord poll error: {exc}", flush=True)
 
