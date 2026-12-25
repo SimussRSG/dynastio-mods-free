@@ -4,3 +4,7 @@ coverage/
 Thumbs.db
 *.log
 .tmp/
+
+__pycache__/
+*.pyc
+
