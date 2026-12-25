@@ -100,6 +100,27 @@ def post_discord_webhook(webhook_url: str, author: str, text: str):
         pass
 
 
+def post_discord_channel_message(bot_token: str, channel_id: str, author: str, text: str):
+    if not bot_token or not channel_id:
+        return
+    payload = json.dumps({
+        "content": f"**{sanitize_text(author, 64)}**: {sanitize_text(text, 300)}",
+        "allowed_mentions": {"parse": []},
+    }).encode("utf-8")
+    req = urllib.request.Request(
+        f"https://discord.com/api/v10/channels/{channel_id}/messages",
+        data=payload,
+        headers={
+            "Authorization": f"Bot {bot_token}",
+            "Content-Type": "application/json",
+            "User-Agent": "DynastioGlobalChat/1.0",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=5):
+        pass
+
+
 def fetch_discord_messages(bot_token: str, channel_id: str, after_id: str = ""):
     if not bot_token or not channel_id:
         return []
@@ -202,6 +223,11 @@ def main():
                             post_discord_webhook(webhook_url, nick, msg_text)
                         except Exception as exc:
                             print(f"[global-chat] Webhook error: {exc}", flush=True)
+                    elif bot_token and channel_id:
+                        try:
+                            post_discord_channel_message(bot_token, channel_id, nick, msg_text)
+                        except Exception as exc:
+                            print(f"[global-chat] Discord channel post error: {exc}", flush=True)
 
             if bot_token and channel_id and (now - last_discord_poll >= 2.0):
                 last_discord_poll = now
